@@ -78,6 +78,28 @@ app.post("/posts", (req, res) => {
 
 
 
+// CHALLENGE 4: PATCH a post when you just want to update one parameter
+app.patch("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const post = posts.find((p) => p.id === id);
+
+  if (!post) return res.status(404).json({ error: "Post not found" });
+
+  if (req.body.title) {
+    post.title = req.body.title;
+  }
+  if (req.body.content) {
+    post.content = req.body.content;
+  }
+  if (req.body.author) {
+    post.author = req.body.author;
+  }
+  res.status(200).json(post);
+});
+
+
+
 app.listen(port, () => {
   console.log(`API is running at http://localhost:${port}`);
 });
+
