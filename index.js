@@ -34,30 +34,48 @@ let posts = [
 
 let lastId = 3;
 
+
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 
-//CHALLENGE 1: GET All posts
+
+// CHALLENGE 1: GET All posts
 app.get("/posts", (req, res) => {
   res.json(posts);
 });
 
 
-//CHALLENGE 2: GET a specific post by id
+
+// CHALLENGE 2: GET a specific post by id
 app.get("/posts/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-  const post = posts.find((p)=> p.id === id);
+  const id = parseInt(req.params.id, 10);
+  const post = posts.find((p) => p.id === id);
+
   if (post) {
     res.json(post);
   } else {
-    res.status(404)
-    .json({
-      error: "Post not found",
-    });
+    res.status(404).json({ error: "Post not found" });
   }
 });
+
+
+
+// CHALLENGE 3: POST a new post
+app.post("/posts", (req, res) => {
+  lastId += 1;
+  const newPost = {
+    id: lastId,
+    title: req.body.title,
+    content: req.body.content,
+    author: req.body.author,
+    date: new Date(),
+  };
+  posts.push(newPost);
+  res.status(201).json(newPost);
+});
+
 
 
 app.listen(port, () => {
