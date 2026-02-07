@@ -40,10 +40,23 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 
 //CHALLENGE 1: GET All posts
-app.get("/", (req, res) => {
-  res.render("index.ejs", {
-    posts: posts,
-  })
+app.get("/posts", (req, res) => {
+  res.json(posts);
+});
+
+
+//CHALLENGE 2: GET a specific post by id
+app.get("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const post = posts.find((p)=> p.id === id);
+  if (post) {
+    res.json(post);
+  } else {
+    res.status(404)
+    .json({
+      error: "Post not found",
+    });
+  }
 });
 
 
